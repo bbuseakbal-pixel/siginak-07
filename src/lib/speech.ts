@@ -22,7 +22,7 @@ export const buildSpeechChunks = (lines: IntercomLine[], sceneDuration: number):
     const natural = words / WORDS_PER_SECOND + 0.4;
     const limit = (next ? next.atSecond : sceneDuration) - line.atSecond - 0.1;
     // Aynı anda başlayan/çakışan kısa bağırışlar (S21) için en az 0.7 sn
-    const total = Math.max(0.7, Math.min(natural, limit > 0 ? limit : natural));
+    const total = line.duration ?? Math.max(0.7, Math.min(natural, limit > 0 ? limit : natural));
     const parts = line.text.match(/[^.!?…]+[.!?…]+["”]?|[^.!?…]+$/g)?.map((s) => s.trim()).filter(Boolean) ?? [line.text];
     // Çok kısa parçaları birleştir (≥ 4 kelime)
     const merged: string[] = [];

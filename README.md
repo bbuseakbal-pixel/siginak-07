@@ -37,3 +37,11 @@ public/audio/{vo,sfx,music}  Ses dosyaları (isimler scenes.ts içinde)
 ```
 
 Kompozisyonlar: `Siginak07` (ana video), `Sahne` (Studio'da sceneId seçerek tek sahne) ve `SceneDebug` (veri kontrol görünümü).
+
+## Seslendirme hattı
+- Ham kayıtlar: `assets/vo_raw/Sxx_n.mp3` (dosya adları `SESLENDIRME.md` / `Seslendirme_Senaryosu.pdf` ile aynı).
+- `npm run vo:build` (sistemde ffmpeg gerekir): sessizlikleri kırpar, konuşana göre efekt uygular
+  (anlatıcı temiz · SİSTEM robotik · adaylar interkom · S32/S33 telsiz), sahne başına
+  `public/audio/vo/<SAHNE_ID>.mp3` üretir ve gerçek sürelere göre `src/data/voTimingData.ts`'i yazar.
+- `src/data/voTiming.ts` bu süreleri sahnelere uygular: replikler kayda göre kayar, gerekirse sahne uzar,
+  sfx / ekran yazıları / ipucu belirişleri aynı oranda kaydırılır. Senaryodaki planlanan zamanlar `RAW_SCENES`'te kalır.

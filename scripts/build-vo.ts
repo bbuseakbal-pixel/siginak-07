@@ -1,0 +1,91 @@
+// Seslendirme hattı: assets/vo_raw/Sxx_n.mp3 → efektli, kırpılmış replikler → sahne başına tek dosya.
+//  1) Her replikte baş/son sessizlik kırpılır, konuşana göre efekt uygulanır (anlatıcı temiz,
+//     SİSTEM robotik, karakterler interkom, B2 telsizi daha bozuk), ses seviyesi eşitlenir.
+//  2) Gerçek sürelere göre replik başlangıçları ve sahne süreleri hesaplanır → src/data/voTimingData.ts
+//  3) Replikler bu zamanlarla tek dosyada birleştirilir → public/audio/vo/<SAHNE_ID>.mp3
+// Gereken: sistemde ffmpeg + ffprobe. Çalıştır: npm run vo:build
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { RAW_SCENES } from "../src/data/scenes";
+import type { IntercomLine } from "../src/data/types";
+
+const RAW = "assets/vo_raw";
+const TMP = "out/vo_proc";
+const OUT = "public/audio/vo";
+mkdirSync(TMP, { recursive: true });
+mkdirSync(OUT, { recursive: true });
+
+const GAP = 0.35; // ardışık replikler arası en az boşluk (sn)
+const TAIL = 1.2; // son replikten sonra sahnenin sürmesi gereken en az süre
+const OVERLAP_SCENES = new Set(["S21_pressure"]); // adayların üst üste bağırdığı sahne
+const RADIO_SCENES = new Set(["S32_day3_b2", "S33_radio_scream"]);
+
+const TRIM =
+  "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,areverse," +
+  "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse";
+const FX = {
+  narrator: "highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=10:release=200,loudnorm=I=-16:TP=-1.5:LRA=7",
+  system: "highpass=f=180,lowpass=f=7000,aecho=0.8:0.55:9|17:0.35|0.22,acompressor=threshold=-18dB:ratio=4,loudnorm=I=-18:TP=-1.5:LRA=5",
+  intercom: "highpass=f=320,lowpass=f=3400,acrusher=bits=10:mix=0.12:mode=log,acompressor=threshold=-20dB:ratio=5:attack=5:release=120,loudnorm=I=-17:TP=-1.5:LRA=6",
+  radio: "highpass=f=500,lowpass=f=2800,acrusher=bits=7:mix=0.3:mode=log,acompressor=threshold=-22dB:ratio=8,loudnorm=I=-17:TP=-1.5:LRA=5",
+} as const;
+
+const fxFor = (sceneId: string, l: IntercomLine) =>
+  l.speaker === "ANLATICI" ? FX.narrator : l.speaker === "SİSTEM" ? FX.system : RADIO_SCENES.has(sceneId) ? FX.radio : FX.intercom;
+
+const ff = (args: string[]) => execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args], { stdio: ["ignore", "ignore", "inherit"] });
+const duration = (f: string) =>
+  Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString().trim());
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
+const timing: Record<string, { duration: number; starts: number[]; durs: number[] }> = {};
+const report: string[] = [];
+let missing = 0;
+
+for (const s of RAW_SCENES) {
+  if (!s.intercomLines.length) continue;
+  const pre = s.id.split("_")[0];
+  const files: string[] = [];
+  const durs: number[] = [];
+  for (const [i, l] of s.intercomLines.entries()) {
+    const src = join(RAW, `${pre}_${i + 1}.mp3`);
+    if (!existsSync(src)) {
+      missing++;
+      console.warn(`! eksik: ${src}`);
+      break;
+    }
+    const dst = join(TMP, `${pre}_${i + 1}.wav`);
+    ff(["-i", src, "-af", `${TRIM},${fxFor(s.id, l)},aresample=48000`, "-ac", "1", dst]);
+    files.push(dst);
+    durs.push(r2(duration(dst)));
+  }
+  if (files.length !== s.intercomLines.length) continue;
+
+  // Başlangıçlar: planlanan saniyeden önce değil, önceki replik bitmeden değil.
+  const starts: number[] = [];
+  s.intercomLines.forEach((l, i) => {
+    if (i === 0) return starts.push(l.atSecond);
+    const prevEnd = Math.max(...starts.map((st, k) => st + durs[k]));
+    const overlap = OVERLAP_SCENES.has(s.id) && l.speaker !== "ANLATICI" && l.speaker !== "SİSTEM";
+    starts.push(r2(Math.max(l.atSecond, overlap ? starts[i - 1] + Math.min(0.9, durs[i - 1] * 0.6) : prevEnd + GAP)));
+  });
+  const lastEnd = Math.max(...starts.map((st, i) => st + durs[i]));
+  const sceneDur = Math.max(s.durationInSeconds, Math.ceil((lastEnd + TAIL) * 2) / 2);
+  timing[s.id] = { duration: sceneDur, starts, durs };
+  if (sceneDur > s.durationInSeconds) report.push(`${s.id}: ${s.durationInSeconds} → ${sceneDur} sn`);
+
+  // Sahne dosyası
+  const inputs = files.flatMap((f) => ["-i", f]);
+  const chains = files.map((_, i) => `[${i}]adelay=${Math.round(starts[i] * 1000)}:all=1[a${i}]`).join(";");
+  const mix = `${files.map((_, i) => `[a${i}]`).join("")}amix=inputs=${files.length}:normalize=0:dropout_transition=0,apad=whole_dur=${sceneDur},atrim=0:${sceneDur}[out]`;
+  ff([...inputs, "-filter_complex", `${chains};${mix}`, "-map", "[out]", "-ar", "48000", "-ac", "1", "-b:a", "160k", join(OUT, `${s.id}.mp3`)]);
+  console.log(`✓ ${s.id}  (${files.length} replik, ${sceneDur} sn)`);
+}
+
+writeFileSync(
+  "src/data/voTimingData.ts",
+  `// OTOMATİK ÜRETİLİR — scripts/build-vo.ts. Elle düzenleme.\nexport const VO_TIMING: Record<string, { duration: number; starts: number[]; durs: number[] }> = ${JSON.stringify(timing, null, 2)};\n`,
+);
+console.log(`\nUzayan sahneler:\n${report.join("\n") || "(yok)"}`);
+if (missing) console.log(`\n${missing} eksik replik — o sahneler atlandı.`);

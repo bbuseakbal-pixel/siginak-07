@@ -126,6 +126,8 @@ export interface IntercomLine {
   atSecond: number;
   /** Tonlama notu. */
   tone?: string;
+  /** Gerçek kaydın süresi (sn); seslendirme eklendiğinde voTiming doldurur. */
+  duration?: number;
 }
 
 export interface SfxCue {

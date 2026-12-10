@@ -1,2 +1,30 @@
 // OTOMATİK ÜRETİLDİ — elle düzenleme. (npm run audio:manifest)
-export const AVAILABLE_AUDIO: ReadonlySet<string> = new Set<string>([]);
+export const AVAILABLE_AUDIO: ReadonlySet<string> = new Set<string>([
+  "audio/vo/S01_alarm.mp3",
+  "audio/vo/S03_premise.mp3",
+  "audio/vo/S04_bunker.mp3",
+  "audio/vo/S06_selin_intro.mp3",
+  "audio/vo/S07_selin_scan.mp3",
+  "audio/vo/S09_murat_intro.mp3",
+  "audio/vo/S10_murat_scan.mp3",
+  "audio/vo/S11_murat_file.mp3",
+  "audio/vo/S12_tarik_intro.mp3",
+  "audio/vo/S13_tarik_scan.mp3",
+  "audio/vo/S14_tarik_signal.mp3",
+  "audio/vo/S15_hakan_intro.mp3",
+  "audio/vo/S16_hakan_scan.mp3",
+  "audio/vo/S17_hakan_file.mp3",
+  "audio/vo/S18_zeynep_intro.mp3",
+  "audio/vo/S19_zeynep_scan.mp3",
+  "audio/vo/S21_pressure.mp3",
+  "audio/vo/S22_decision.mp3",
+  "audio/vo/S24_wrong_selin.mp3",
+  "audio/vo/S25_wrong_tarik.mp3",
+  "audio/vo/S28_seal.mp3",
+  "audio/vo/S29_day1_murat.mp3",
+  "audio/vo/S30_day2_zeynep.mp3",
+  "audio/vo/S32_day3_b2.mp3",
+  "audio/vo/S33_radio_scream.mp3",
+  "audio/vo/S34_camb2_reveal.mp3",
+  "audio/vo/S36_endcard.mp3"
+]);

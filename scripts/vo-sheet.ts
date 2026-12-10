@@ -1,8 +1,7 @@
 // Seslendirme kayıt rehberi üretir: SESLENDIRME.md
 // Çalıştır: npm run vo:sheet
 import { writeFileSync } from "node:fs";
-import { SCENES } from "../src/data/scenes";
-import { TIMELINE } from "../src/data/timeline";
+import { RAW_SCENES as SCENES } from "../src/data/scenes";
 
 const WPS = 2.3; // saniyede kelime (altyazı zamanlamasıyla aynı)
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${(s % 60).toFixed(1).padStart(4, "0")}`;
@@ -17,8 +16,7 @@ out.push("");
 const speakers = new Map<string, number>();
 let total = 0;
 for (const s of SCENES) {
-  const tl = TIMELINE.find((x) => x.id === s.id)!;
-  const start = tl.startFrame / 60;
+  const start = SCENES.slice(0, SCENES.indexOf(s)).reduce((a, x) => a + x.durationInSeconds, 0);
   out.push(`## ${s.id} — ${s.title}`);
   out.push("");
   out.push(`Dosya: \`public/audio/vo/${s.id}.mp3\` · Sahne süresi: **${s.durationInSeconds} sn** · Videoda: ${mmss(start)}`);

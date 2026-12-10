@@ -1,3 +1,4 @@
+import { applyVoTiming } from "./voTiming";
 import type { HudState, IntercomLine, Range, Scene, SfxCue, TelemetrySnapshot } from "./types";
 
 // ─────────────────────────────────────────────────────────────
@@ -142,7 +143,8 @@ const T = {
 };
 
 // ── SAHNELER ─────────────────────────────────────────────────
-export const SCENES: Scene[] = [
+/** Senaryodaki planlanan zamanlamalar (kayıttan önce). */
+export const RAW_SCENES: Scene[] = [
   // ════════ BÖLÜM 0 — KANCA ════════
   {
     id: "S01_alarm",
@@ -1191,3 +1193,6 @@ export const SCENES: Scene[] = [
     music: null,
   },
 ];
+
+/** Gerçek seslendirme sürelerine göre zamanlanmış sahneler (src/data/voTimingData.ts). */
+export const SCENES: Scene[] = applyVoTiming(RAW_SCENES);
