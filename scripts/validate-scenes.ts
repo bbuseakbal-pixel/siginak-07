@@ -39,8 +39,8 @@ for (const s of TIMELINE) {
   );
 
   if (wps > WORDS_PER_SECOND) warn(`${s.id}: konuşma yoğun (${wps.toFixed(2)} kelime/sn > ${WORDS_PER_SECOND})`);
-  if (s.intercomLines.length && !s.intercomLines.some((l) => l.speaker === "ANLATICI") && s.narrationText)
-    warn(`${s.id}: narrationText var ama intercomLines'ta ANLATICI satırı yok`);
+  if (!s.intercomLines.some((l) => l.speaker === "ANLATICI") && s.narrationText)
+    err(`${s.id}: narrationText var ama intercomLines'ta ANLATICI satırı yok (seslendirme listesine girmez)`);
   for (const l of s.intercomLines) if (l.atSecond >= s.durationInSeconds) err(`${s.id}: '${l.speaker}' satırı sahne süresini aşıyor`);
   for (const t of s.onScreenText) if (t.atSecond >= s.durationInSeconds) err(`${s.id}: ekran yazısı '${t.text}' süreyi aşıyor`);
   for (const f of s.sfx) if (f.atSecond >= s.durationInSeconds) err(`${s.id}: sfx ${f.file} süreyi aşıyor`);

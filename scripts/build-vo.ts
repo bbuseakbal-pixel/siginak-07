@@ -24,15 +24,37 @@ const RADIO_SCENES = new Set(["S32_day3_b2", "S33_radio_scream"]);
 const TRIM =
   "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,areverse," +
   "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse";
-const FX = {
-  narrator: "highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=10:release=200,loudnorm=I=-16:TP=-1.5:LRA=7",
-  system: "highpass=f=180,lowpass=f=7000,aecho=0.8:0.55:9|17:0.35|0.22,acompressor=threshold=-18dB:ratio=4,loudnorm=I=-18:TP=-1.5:LRA=5",
-  intercom: "highpass=f=320,lowpass=f=3400,acrusher=bits=10:mix=0.12:mode=log,acompressor=threshold=-20dB:ratio=5:attack=5:release=120,loudnorm=I=-17:TP=-1.5:LRA=6",
-  radio: "highpass=f=500,lowpass=f=2800,acrusher=bits=7:mix=0.3:mode=log,acompressor=threshold=-22dB:ratio=8,loudnorm=I=-17:TP=-1.5:LRA=5",
-} as const;
+// Efekt zincirleri: pre = konuşmaya uygulanan filtre, noise = altına karışan hat cızırtısı, post = seviye eşitleme.
+interface Fx {
+  pre: string;
+  noise?: string;
+  post: string;
+}
+const FX: Record<"narrator" | "system" | "intercom" | "radio", Fx> = {
+  narrator: { pre: "highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=10:release=200", post: "loudnorm=I=-16:TP=-1.5:LRA=7" },
+  system: {
+    pre: "highpass=f=200,lowpass=f=6500,flanger=delay=2:depth=2:speed=0.4:width=60,aecho=0.8:0.6:7|14|23:0.45|0.3|0.18,acompressor=threshold=-18dB:ratio=5",
+    post: "loudnorm=I=-18:TP=-1.5:LRA=5",
+  },
+  intercom: {
+    pre: "highpass=f=380,lowpass=f=3100,acrusher=bits=9:mix=0.22:mode=log,acompressor=threshold=-22dB:ratio=6:attack=5:release=120",
+    noise: "anoisesrc=c=pink:a=0.012:r=48000,highpass=f=600,lowpass=f=3500",
+    post: "loudnorm=I=-17:TP=-1.5:LRA=6",
+  },
+  radio: {
+    pre: "highpass=f=550,lowpass=f=2600,acrusher=bits=6:mix=0.38:mode=log,acompressor=threshold=-24dB:ratio=9",
+    noise: "anoisesrc=c=white:a=0.03:r=48000,highpass=f=700,lowpass=f=4000,tremolo=f=7:d=0.5",
+    post: "loudnorm=I=-17:TP=-1.5:LRA=5",
+  },
+};
 
 const fxFor = (sceneId: string, l: IntercomLine) =>
   l.speaker === "ANLATICI" ? FX.narrator : l.speaker === "SİSTEM" ? FX.system : RADIO_SCENES.has(sceneId) ? FX.radio : FX.intercom;
+
+const fxGraph = (fx: Fx) =>
+  fx.noise
+    ? `[0:a]${TRIM},aresample=48000,${fx.pre}[v];${fx.noise}[n];[v][n]amix=inputs=2:duration=first:normalize=0,${fx.post},aresample=48000[o]`
+    : `[0:a]${TRIM},${fx.pre},${fx.post},aresample=48000[o]`;
 
 const ff = (args: string[]) => execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args], { stdio: ["ignore", "ignore", "inherit"] });
 const duration = (f: string) =>
@@ -56,7 +78,7 @@ for (const s of RAW_SCENES) {
       break;
     }
     const dst = join(TMP, `${pre}_${i + 1}.wav`);
-    ff(["-i", src, "-af", `${TRIM},${fxFor(s.id, l)},aresample=48000`, "-ac", "1", dst]);
+    ff(["-i", src, "-filter_complex", fxGraph(fxFor(s.id, l)), "-map", "[o]", "-ac", "1", dst]);
     files.push(dst);
     durs.push(r2(duration(dst)));
   }

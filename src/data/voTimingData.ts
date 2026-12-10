@@ -4,10 +4,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     "duration": 18,
     "starts": [
       1.5,
-      5.92
+      5.93
     ],
     "durs": [
-      4.07,
+      4.08,
       10.61
     ]
   },
@@ -52,7 +52,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
       22.5
     ],
     "durs": [
-      1.74,
+      1.75,
       18.44,
       1.67
     ]
@@ -121,7 +121,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
       9.5
     ],
     "durs": [
-      7.24,
+      7.25,
       7.97
     ]
   },
@@ -234,10 +234,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     "duration": 19.5,
     "starts": [
       6,
-      13
+      13.01
     ],
     "durs": [
-      6.65,
+      6.66,
       5.12
     ]
   },
@@ -289,13 +289,13 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     "duration": 24,
     "starts": [
       0.3,
-      3.26,
+      3.27,
       19.5
     ],
     "durs": [
-      2.61,
+      2.62,
       12.51,
-      2.18
+      2.19
     ]
   },
   "S36_endcard": {
@@ -305,7 +305,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
       4
     ],
     "durs": [
-      1.33,
+      1.34,
       4.68
     ]
   }

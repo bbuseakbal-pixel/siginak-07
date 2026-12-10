@@ -8,7 +8,7 @@ her replik aşağıdaki **başlangıç** saniyesinde duyulmalıdır. Repliklerin
 ## Konuşanlar
 
 - **SİSTEM** — 17 replik
-- **ANLATICI** — 27 replik
+- **ANLATICI** — 36 replik
 - **SELİN** — 3 replik
 - **MURAT** — 6 replik
 - **TARIK** — 3 replik
@@ -16,7 +16,7 @@ her replik aşağıdaki **başlangıç** saniyesinde duyulmalıdır. Repliklerin
 - **HAKAN** — 2 replik
 - **ZEYNEP** — 1 replik
 
-Toplam konuşma: yaklaşık 6 dakika.
+Toplam konuşma: yaklaşık 7 dakika.
 
 ## S01_alarm — Alarm
 
@@ -31,7 +31,9 @@ Dosya: `public/audio/vo/S01_alarm.mp3` · Sahne süresi: **10 sn** · Videoda: 0
 
 Dosya: `public/audio/vo/S02_status.mp3` · Sahne süresi: **16 sn** · Videoda: 00:10.0
 
-_Bu sahnede konuşma yok — dosya gerekmez._
+| Başlangıç | Konuşan | Replik | Ton | Yaklaşık süre |
+|---:|---|---|---|---:|
+| 0.5 sn | **ANLATICI** | Yerin kırk metre altındasın. Sığınak-07, ana kapı kontrol odası. Buradaki son nöbetçi sensin. Ekranın tepesine bak: kırk sekiz, ellide kırk sekiz. Alt katlarda kırk yedi kişi, bu gece hata yapmamanı bekliyor. |  | ~13.5 sn |
 
 ## S03_premise — 2 yer · 5 aday
 
@@ -55,7 +57,9 @@ Dosya: `public/audio/vo/S04_bunker.mp3` · Sahne süresi: **22 sn** · Videoda: 
 
 Dosya: `public/audio/vo/S05_rules.mp3` · Sahne süresi: **12 sn** · Videoda: 01:02.0
 
-_Bu sahnede konuşma yok — dosya gerekmez._
+| Başlangıç | Konuşan | Replik | Ton | Yaklaşık süre |
+|---:|---|---|---|---:|
+| 0.5 sn | **ANLATICI** | Beş kamera. Beş hikâye. Her biri sana yalan söyleyebilir. Ama termal kamera yalan söylemez. Nabız yalan söylemez. Dikkatli bak. |  | ~8.3 sn |
 
 ## S06_selin_intro — CAM-01 · Dr. Selin Demir
 
@@ -80,7 +84,9 @@ Dosya: `public/audio/vo/S07_selin_scan.mp3` · Sahne süresi: **26 sn** · Video
 
 Dosya: `public/audio/vo/S08_selin_file.mp3` · Sahne süresi: **18 sn** · Videoda: 02:04.0
 
-_Bu sahnede konuşma yok — dosya gerekmez._
+| Başlangıç | Konuşan | Replik | Ton | Yaklaşık süre |
+|---:|---|---|---|---:|
+| 0.5 sn | **ANLATICI** | Dosyası temiz. Kusursuz bir kariyer. Karantina servisinde dokuz gün öncesine kadar çalışmış. Bir doktor, ilaçla her şeyi bastırabilir. Peki… kendi semptomlarını da? |  | ~9.6 sn |
 
 ## S09_murat_intro — CAM-02 · Murat Kaya
 
@@ -186,7 +192,9 @@ Dosya: `public/audio/vo/S19_zeynep_scan.mp3` · Sahne süresi: **24 sn** · Vide
 
 Dosya: `public/audio/vo/S20_zeynep_behavior.mp3` · Sahne süresi: **18 sn** · Videoda: 06:30.0
 
-_Bu sahnede konuşma yok — dosya gerekmez._
+| Başlangıç | Konuşan | Replik | Ton | Yaklaşık süre |
+|---:|---|---|---|---:|
+| 0.5 sn | **ANLATICI** | Ve bir şey daha. Ekranın köşesine bak. Tarık ne zaman kameraya yaklaşsa, Zeynep bir adım geri çekiliyor. Sanki onu tanıyor. Sanki ondan korkuyor. |  | ~10.0 sn |
 
 ## S21_pressure — Son 40 saniye
 
@@ -213,7 +221,9 @@ Dosya: `public/audio/vo/S22_decision.mp3` · Sahne süresi: **12 sn** · Videoda
 
 Dosya: `public/audio/vo/S23_wrong_intro.mp3` · Sahne süresi: **8 sn** · Videoda: 07:22.0
 
-_Bu sahnede konuşma yok — dosya gerekmez._
+| Başlangıç | Konuşan | Replik | Ton | Yaklaşık süre |
+|---:|---|---|---|---:|
+| 0.5 sn | **ANLATICI** | Önce, yanlış kapıları açalım. Bakalım neler olurdu. |  | ~3.0 sn |
 
 ## S24_wrong_selin — Senaryo: Selin — Gün 24
 
@@ -237,13 +247,17 @@ Dosya: `public/audio/vo/S25_wrong_tarik.mp3` · Sahne süresi: **30 sn** · Vide
 
 Dosya: `public/audio/vo/S26_wrong_hakan.mp3` · Sahne süresi: **28 sn** · Videoda: 08:30.0
 
-_Bu sahnede konuşma yok — dosya gerekmez._
+| Başlangıç | Konuşan | Replik | Ton | Yaklaşık süre |
+|---:|---|---|---|---:|
+| 0.5 sn | **ANLATICI** | Hakan'ı aldın. Gizli erzak deposu var mıydı? Asla öğrenemedin. On dördüncü gün, gece nöbetinde kontrol odasının kapısı açılıyor. Ceketinin iç cebindeki o soğuk silüet, artık elinde. Erzak deposu kilitleniyor. Sığınakta artık tek bir kural var: Hakan'ın kuralı. |  | ~16.1 sn |
 
 ## S27_correct_reveal — Doğru cevap: Murat + Zeynep
 
 Dosya: `public/audio/vo/S27_correct_reveal.mp3` · Sahne süresi: **26 sn** · Videoda: 08:58.0
 
-_Bu sahnede konuşma yok — dosya gerekmez._
+| Başlangıç | Konuşan | Replik | Ton | Yaklaşık süre |
+|---:|---|---|---|---:|
+| 0.5 sn | **ANLATICI** | Doğru cevap: Murat ve Zeynep. Murat'ın lekeleri kan değildi; kırmızı hidrolik yağıydı. Nabzı korkudan değil, kırk dakikalık kaçıştan yüksekti. Zeynep'in kutusu, canlı tohum kültürü taşıyan bir inkübatördü. Ve Tarık'tan kaçıyordu, çünkü onun kim olduğunu görmüştü. |  | ~15.2 sn |
 
 ## S28_seal — Mühürleme
 
@@ -276,7 +290,9 @@ Dosya: `public/audio/vo/S30_day2_zeynep.mp3` · Sahne süresi: **22 sn** · Vide
 
 Dosya: `public/audio/vo/S31_false_calm.mp3` · Sahne süresi: **10 sn** · Videoda: 10:18.0
 
-_Bu sahnede konuşma yok — dosya gerekmez._
+| Başlangıç | Konuşan | Replik | Ton | Yaklaşık süre |
+|---:|---|---|---|---:|
+| 0.5 sn | **ANLATICI** | Hava temiz. Sera çalışıyor. Kapı mühürlü. Her şey… çözülmüş görünüyor. |  | ~4.3 sn |
 
 ## S32_day3_b2 — Gün 3 · Sektör B2
 
@@ -310,7 +326,9 @@ Dosya: `public/audio/vo/S34_camb2_reveal.mp3` · Sahne süresi: **24 sn** · Vid
 
 Dosya: `public/audio/vo/S35_177days.mp3` · Sahne süresi: **14 sn** · Videoda: 11:28.0
 
-_Bu sahnede konuşma yok — dosya gerekmez._
+| Başlangıç | Konuşan | Replik | Ton | Yaklaşık süre |
+|---:|---|---|---|---:|
+| 0.5 sn | **ANLATICI** | Murat'ın telsizi susuyor. Asansörün ışığı yanıyor. B2… B1. Kapının açılmasına ise tam yüz yetmiş yedi gün var. |  | ~7.4 sn |
 
 ## S36_endcard — Bağlantı kesildi
 

@@ -182,7 +182,7 @@ export const RAW_SCENES: Scene[] = [
     transitionIn: "glitch",
     narrationText:
       "Yerin kırk metre altındasın. Sığınak-07, ana kapı kontrol odası. Buradaki son nöbetçi sensin. Ekranın tepesine bak: kırk sekiz, ellide kırk sekiz. Alt katlarda kırk yedi kişi, bu gece hata yapmamanı bekliyor.",
-    intercomLines: [],
+    intercomLines: [L("ANLATICI", 0.5, "Yerin kırk metre altındasın. Sığınak-07, ana kapı kontrol odası. Buradaki son nöbetçi sensin. Ekranın tepesine bak: kırk sekiz, ellide kırk sekiz. Alt katlarda kırk yedi kişi, bu gece hata yapmamanı bekliyor.")],
     hudState: preSeal(r(704, 678)),
     candidateTelemetry: [],
     onScreenText: [
@@ -265,7 +265,7 @@ export const RAW_SCENES: Scene[] = [
     transitionIn: "static",
     narrationText:
       "Beş kamera. Beş hikâye. Her biri sana yalan söyleyebilir. Ama termal kamera yalan söylemez. Nabız yalan söylemez. Dikkatli bak.",
-    intercomLines: [],
+    intercomLines: [L("ANLATICI", 0.5, "Beş kamera. Beş hikâye. Her biri sana yalan söyleyebilir. Ama termal kamera yalan söylemez. Nabız yalan söylemez. Dikkatli bak.")],
     hudState: preSeal(r(620, 600)),
     candidateTelemetry: [],
     onScreenText: [],
@@ -349,7 +349,7 @@ export const RAW_SCENES: Scene[] = [
     transitionIn: "cut",
     narrationText:
       "Dosyası temiz. Kusursuz bir kariyer. Karantina servisinde dokuz gün öncesine kadar çalışmış. Bir doktor, ilaçla her şeyi bastırabilir. Peki… kendi semptomlarını da?",
-    intercomLines: [],
+    intercomLines: [L("ANLATICI", 0.5, "Dosyası temiz. Kusursuz bir kariyer. Karantina servisinde dokuz gün öncesine kadar çalışmış. Bir doktor, ilaçla her şeyi bastırabilir. Peki… kendi semptomlarını da?")],
     hudState: preSeal(r(519, 490)),
     candidateTelemetry: [
       T.selin({
@@ -706,7 +706,7 @@ export const RAW_SCENES: Scene[] = [
     transitionIn: "glitch",
     narrationText:
       "Ve bir şey daha. Ekranın köşesine bak. Tarık ne zaman kameraya yaklaşsa, Zeynep bir adım geri çekiliyor. Sanki onu tanıyor. Sanki ondan korkuyor.",
-    intercomLines: [],
+    intercomLines: [L("ANLATICI", 0.5, "Ve bir şey daha. Ekranın köşesine bak. Tarık ne zaman kameraya yaklaşsa, Zeynep bir adım geri çekiliyor. Sanki onu tanıyor. Sanki ondan korkuyor.")],
     hudState: preSeal(r(89, 60), { alertLevel: "CRITICAL" }),
     candidateTelemetry: [
       T.zeynep({
@@ -807,7 +807,7 @@ export const RAW_SCENES: Scene[] = [
     cameraMode: "static",
     transitionIn: "vhs_rewind",
     narrationText: "Önce, yanlış kapıları açalım. Bakalım neler olurdu.",
-    intercomLines: [],
+    intercomLines: [L("ANLATICI", 0.5, "Önce, yanlış kapıları açalım. Bakalım neler olurdu.")],
     hudState: simulation(),
     candidateTelemetry: [],
     onScreenText: [{ text: "SİMÜLASYON BAŞLATILIYOR", atSecond: 1, style: "label" }],
@@ -893,7 +893,7 @@ export const RAW_SCENES: Scene[] = [
     transitionIn: "glitch",
     narrationText:
       "Hakan'ı aldın. Gizli erzak deposu var mıydı? Asla öğrenemedin. On dördüncü gün, gece nöbetinde kontrol odasının kapısı açılıyor. Ceketinin iç cebindeki o soğuk silüet, artık elinde. Erzak deposu kilitleniyor. Sığınakta artık tek bir kural var: Hakan'ın kuralı.",
-    intercomLines: [],
+    intercomLines: [L("ANLATICI", 0.5, "Hakan'ı aldın. Gizli erzak deposu var mıydı? Asla öğrenemedin. On dördüncü gün, gece nöbetinde kontrol odasının kapısı açılıyor. Ceketinin iç cebindeki o soğuk silüet, artık elinde. Erzak deposu kilitleniyor. Sığınakta artık tek bir kural var: Hakan'ın kuralı.")],
     hudState: simulation({ alertLevel: "BREACH", dayLabel: "GÜN 014" }),
     candidateTelemetry: [],
     onScreenText: [
@@ -921,7 +921,7 @@ export const RAW_SCENES: Scene[] = [
     transitionIn: "glitch",
     narrationText:
       "Doğru cevap: Murat ve Zeynep. Murat'ın lekeleri kan değildi; kırmızı hidrolik yağıydı. Nabzı korkudan değil, kırk dakikalık kaçıştan yüksekti. Zeynep'in kutusu, canlı tohum kültürü taşıyan bir inkübatördü. Ve Tarık'tan kaçıyordu, çünkü onun kim olduğunu görmüştü.",
-    intercomLines: [],
+    intercomLines: [L("ANLATICI", 0.5, "Doğru cevap: Murat ve Zeynep. Murat'ın lekeleri kan değildi; kırmızı hidrolik yağıydı. Nabzı korkudan değil, kırk dakikalık kaçıştan yüksekti. Zeynep'in kutusu, canlı tohum kültürü taşıyan bir inkübatördü. Ve Tarık'tan kaçıyordu, çünkü onun kim olduğunu görmüştü.")],
     hudState: preSeal(r(5), { countdownFrozen: true, alertLevel: "CAUTION" }),
     candidateTelemetry: [
       T.murat({ scanProgress: r(100), pathogenPercent: 0, visibleAnomalies: ["murat_no_hemoglobin", "murat_pathogen_clear", "murat_personnel_ok"] }),
@@ -1042,7 +1042,7 @@ export const RAW_SCENES: Scene[] = [
     cameraMode: "normal",
     transitionIn: "fade",
     narrationText: "Hava temiz. Sera çalışıyor. Kapı mühürlü. Her şey… çözülmüş görünüyor.",
-    intercomLines: [],
+    intercomLines: [L("ANLATICI", 0.5, "Hava temiz. Sera çalışıyor. Kapı mühürlü. Her şey… çözülmüş görünüyor.")],
     hudState: postSeal({
       supplyDays: r(95),
       daysUntilOpen: 178,
@@ -1154,7 +1154,7 @@ export const RAW_SCENES: Scene[] = [
     transitionIn: "cut",
     narrationText:
       "Murat'ın telsizi susuyor. Asansörün ışığı yanıyor. B2… B1. Kapının açılmasına ise tam yüz yetmiş yedi gün var.",
-    intercomLines: [],
+    intercomLines: [L("ANLATICI", 0.5, "Murat'ın telsizi susuyor. Asansörün ışığı yanıyor. B2… B1. Kapının açılmasına ise tam yüz yetmiş yedi gün var.")],
     hudState: postSeal({ supplyDays: r(95), daysUntilOpen: 177, dayLabel: "GÜN 003", alertLevel: "BREACH" }),
     candidateTelemetry: [],
     onScreenText: [
