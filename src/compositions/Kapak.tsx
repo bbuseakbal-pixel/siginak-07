@@ -74,7 +74,7 @@ const VariantA: React.FC = () => {
           boxShadow: "0 8px 24px rgba(0,0,0,0.7)",
         }}
       >
-        SADECE 2 YER
+        SIĞINAKTA 2 YER KALDI
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 22, textAlign: "center", fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 136, lineHeight: 1, color: "#fff", ...stroke("#000", 10) }}>
         KİMİ <span style={{ color: C.amber }}>SEÇERSİN?</span>

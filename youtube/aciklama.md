@@ -56,7 +56,7 @@ Videoyu 6:51'de durdurduysan: hangi iki kişiyi seçtin? 👇
 
 ## Kapak görselleri
 
-- `youtube/kapak_a.png` — 5 aday, "KİMİ SEÇERSİN?" (merak + karar)
+- `youtube/kapak_a.png` — 5 aday, "SIĞINAKTA 2 YER KALDI · KİMİ SEÇERSİN?" (merak + karar)
 - `youtube/kapak_b.png` — B2 termal kamera, "ASIL TEHLİKE İÇERİDE" (gizem)
 
 YouTube Studio'da **"Test ve karşılaştır"** ile ikisini birden yükleyebilirsin;
