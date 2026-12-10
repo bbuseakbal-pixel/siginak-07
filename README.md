@@ -1,0 +1,39 @@
+# Sığınak-07 · Son Nöbetçi Sensin
+
+Remotion (React/TypeScript) ile 1920x1080 @ 60 fps, ≈ 11:54 uzunluğunda gerilim/hayatta kalma simülasyonu videosu.
+
+## Komutlar
+| Komut | Ne yapar |
+|---|---|
+| `npm run dev` | Remotion Studio (canlı önizleme) |
+| `npm run validate` | Sahne verisini doğrular (süreler, geri sayım, 48/50 → 50/50 kuralı, SCRIPT_TR.md eşleşmesi) |
+| `npm run audio:list` | Gerekli ses dosyalarını ve eksik olanları listeler |
+| `npm run build` | Tam video → `out/siginak07.mp4` |
+| `npm run build:preview` | Yarı çözünürlükte hızlı önizleme |
+| `npm run typecheck` | TypeScript kontrolü |
+| `npm run stills` | Her sahneden bir kare → `out/stills/` (hızlı görsel kontrol) |
+| `npm run render:scene -- out/s07.mp4 --props='{"sceneId":"S07_selin_scan"}'` | Tek sahne render |
+| `npm run audio:manifest` | `public/audio` taraması (dev/build öncesi otomatik çalışır) |
+
+**Ses:** Dosyaları `SCRIPT_TR.md` Ek C'deki adlarla `public/audio/{vo,sfx,music}` altına koy; `npm run audio:list` eksikleri gösterir. Ses yoksa video sessiz ama eksiksiz render olur; interkom dalgası replik zamanlarından sentezlenir. Seslendirme varsa dalga gerçek spektrumdan (`visualizeAudio`) çizilir.
+
+**Fontlar:** JetBrains Mono + Chakra Petch `public/fonts` içinde yerel (Türkçe karakterli), render internet gerektirmez.
+
+**Hazır Chromium kullanmak (CI/bulut):** `REMOTION_BROWSER_EXECUTABLE=/yol/chrome-headless-shell npm run build`
+
+## Yapı
+```
+SCRIPT_TR.md                 Sahne sahne seslendirme/interkom senaryosu (SFX + tonlama)
+src/data/types.ts            Veri modeli (Scene, HudState, TelemetrySnapshot …)
+src/data/candidates.ts       5 adayın profili, gizli anomalileri ve gerçekleri
+src/data/scenes.ts           36 sahnenin tamamı (tek doğruluk kaynağı)
+src/data/timeline.ts         Kare hesapları, enterpolasyon ve saat biçimi yardımcıları
+src/components/              MonitorShell, StatusBar, CRTOverlay, CCTVFeed (+ cctv/ figürler), BiometricScanner,
+                             EKGTrace, IntercomWaveform, DossierPanel, SpectrumAnalyzer, BunkerSchematic,
+                             DecisionScreen, OutcomeTimeline, FinalTwistView, Glitch, Subtitles, SceneAudio, MusicBed
+src/scenes/                  SceneRenderer (layout → bileşen eşlemesi, giriş geçişleri) + düzenler
+src/compositions/            Siginak07 (ana video), SingleScene ("Sahne"), SceneDebug
+public/audio/{vo,sfx,music}  Ses dosyaları (isimler scenes.ts içinde)
+```
+
+Kompozisyonlar: `Siginak07` (ana video), `Sahne` (Studio'da sceneId seçerek tek sahne) ve `SceneDebug` (veri kontrol görünümü).

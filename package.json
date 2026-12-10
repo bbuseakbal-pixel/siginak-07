@@ -1,0 +1,43 @@
+{
+  "name": "siginak-07-son-nobetci",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sığınak Kapısındaki Son Nöbetçi Sensin — Remotion gerilim simülasyonu (1920x1080 @ 60fps)",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render Siginak07 out/siginak07.mp4 --codec=h264 --crf=18",
+    "build:preview": "remotion render Siginak07 out/preview.mp4 --codec=h264 --scale=0.5",
+    "still": "remotion still Siginak07 out/still.png --frame=120",
+    "typecheck": "tsc --noEmit",
+    "upgrade": "remotion upgrade",
+    "validate": "tsx scripts/validate-scenes.ts",
+    "audio:list": "tsx scripts/list-audio.ts",
+    "audio:manifest": "tsx scripts/gen-audio-manifest.ts",
+    "predev": "npm run -s audio:manifest",
+    "prebuild": "npm run -s audio:manifest",
+    "prebuild:preview": "npm run -s audio:manifest",
+    "stills": "tsx scripts/dump-timeline.ts && node scripts/render-stills.mjs out/stills 0.5",
+    "render:scene": "remotion render Sahne"
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/noise": "4.0.549",
+    "@remotion/paths": "4.0.549",
+    "lucide-react": "^1.89.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.549",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0"
+  }
+}
