@@ -12,6 +12,7 @@
     "upgrade": "remotion upgrade",
     "validate": "tsx scripts/validate-scenes.ts",
     "audio:list": "tsx scripts/list-audio.ts",
+    "audio:synth": "python3 scripts/synth-audio.py && npm run audio:manifest",
     "vo:sheet": "tsx scripts/vo-sheet.ts",
     "vo:build": "tsx scripts/build-vo.ts && npm run audio:manifest",
     "audio:manifest": "tsx scripts/gen-audio-manifest.ts",

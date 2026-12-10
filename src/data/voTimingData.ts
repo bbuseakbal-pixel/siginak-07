@@ -1,7 +1,7 @@
 // OTOMATİK ÜRETİLİR — scripts/build-vo.ts. Elle düzenleme.
 export const VO_TIMING: Record<string, { duration: number; starts: number[]; durs: number[] }> = {
   "S01_alarm": {
-    "duration": 18,
+    "duration": 18.5,
     "starts": [
       1.5,
       5.93
@@ -12,7 +12,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S02_status": {
-    "duration": 16.5,
+    "duration": 17,
     "starts": [
       0.5
     ],
@@ -43,7 +43,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S05_rules": {
-    "duration": 12,
+    "duration": 12.5,
     "starts": [
       0.5
     ],
@@ -52,7 +52,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S06_selin_intro": {
-    "duration": 24,
+    "duration": 21.5,
     "starts": [
       0.5,
       6.34
@@ -76,7 +76,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S08_selin_file": {
-    "duration": 18,
+    "duration": 14,
     "starts": [
       0.5
     ],
@@ -85,10 +85,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S09_murat_intro": {
-    "duration": 22,
+    "duration": 20.5,
     "starts": [
       0.5,
-      13.5
+      11.71
     ],
     "durs": [
       9.21,
@@ -96,10 +96,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S10_murat_scan": {
-    "duration": 26,
+    "duration": 23.5,
     "starts": [
       0.5,
-      22
+      19.3
     ],
     "durs": [
       16.8,
@@ -107,7 +107,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S11_murat_file": {
-    "duration": 19,
+    "duration": 19.5,
     "starts": [
       1,
       11
@@ -118,10 +118,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S12_tarik_intro": {
-    "duration": 26.5,
+    "duration": 25,
     "starts": [
       0.5,
-      19
+      16.74
     ],
     "durs": [
       14.24,
@@ -129,11 +129,11 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S13_tarik_scan": {
-    "duration": 26,
+    "duration": 24,
     "starts": [
       0.5,
-      20.5,
-      21.57
+      19.74,
+      20.81
     ],
     "durs": [
       17.24,
@@ -142,7 +142,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S14_tarik_signal": {
-    "duration": 20,
+    "duration": 19.5,
     "starts": [
       0.5,
       9.5
@@ -153,10 +153,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S15_hakan_intro": {
-    "duration": 23.5,
+    "duration": 24,
     "starts": [
       0.5,
-      16.5
+      16.48
     ],
     "durs": [
       13.98,
@@ -164,10 +164,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S16_hakan_scan": {
-    "duration": 24,
+    "duration": 19.5,
     "starts": [
       0.5,
-      17.5
+      14.05
     ],
     "durs": [
       11.55,
@@ -186,10 +186,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S18_zeynep_intro": {
-    "duration": 22,
+    "duration": 18.5,
     "starts": [
       0.5,
-      9.5
+      9.16
     ],
     "durs": [
       6.66,
@@ -197,10 +197,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S19_zeynep_scan": {
-    "duration": 24,
+    "duration": 18.5,
     "starts": [
       0.5,
-      17.5
+      12.87
     ],
     "durs": [
       10.37,
@@ -208,7 +208,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S20_zeynep_behavior": {
-    "duration": 18,
+    "duration": 12,
     "starts": [
       0.5
     ],
@@ -217,14 +217,14 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S21_pressure": {
-    "duration": 22,
+    "duration": 20,
     "starts": [
       0.5,
       3.5,
       4.2,
       5.1,
       6,
-      7.5
+      7.7
     ],
     "durs": [
       2.73,
@@ -245,7 +245,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S23_wrong_intro": {
-    "duration": 8,
+    "duration": 6.5,
     "starts": [
       0.5
     ],
@@ -276,7 +276,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S26_wrong_hakan": {
-    "duration": 28,
+    "duration": 21.5,
     "starts": [
       0.5
     ],
@@ -285,7 +285,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S27_correct_reveal": {
-    "duration": 26,
+    "duration": 22,
     "starts": [
       0.5
     ],
@@ -294,10 +294,10 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S28_seal": {
-    "duration": 19.5,
+    "duration": 16,
     "starts": [
-      6,
-      13.01
+      2,
+      9.01
     ],
     "durs": [
       6.66,
@@ -305,7 +305,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S29_day1_murat": {
-    "duration": 18,
+    "duration": 18.5,
     "starts": [
       0.5,
       10.5
@@ -316,7 +316,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S30_day2_zeynep": {
-    "duration": 22,
+    "duration": 22.5,
     "starts": [
       0.5,
       8
@@ -327,7 +327,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S31_false_calm": {
-    "duration": 10,
+    "duration": 9,
     "starts": [
       0.5
     ],
@@ -336,7 +336,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S32_day3_b2": {
-    "duration": 18,
+    "duration": 19,
     "starts": [
       0.5,
       11
@@ -358,7 +358,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S34_camb2_reveal": {
-    "duration": 24,
+    "duration": 23.5,
     "starts": [
       0.3,
       3.27,
@@ -371,7 +371,7 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     ]
   },
   "S35_177days": {
-    "duration": 14,
+    "duration": 11.5,
     "starts": [
       0.5
     ],

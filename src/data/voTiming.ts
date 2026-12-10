@@ -42,7 +42,8 @@ export const applyVoTiming = (scenes: Scene[]): Scene[] =>
   scenes.map((s) => {
     const vt = VO_TIMING[s.id];
     if (!vt || vt.starts.length !== s.intercomLines.length) return s;
-    // Zaman eşlemesinin dayanak noktaları: sahne başı, her replik başlangıcı, sahne sonu.
+    // Dayanak noktaları: sahne başı ve her replik başlangıcı. Son replikten sonraki olaylar
+    // son replikle aynı miktarda kayar (build-vo.ts sahne süresini buna göre hesaplar).
     const oldPts = [0];
     const newPts = [0];
     s.intercomLines.forEach((l, i) => {
@@ -51,8 +52,6 @@ export const applyVoTiming = (scenes: Scene[]): Scene[] =>
         newPts.push(vt.starts[i]);
       }
     });
-    oldPts.push(Math.max(s.durationInSeconds, oldPts[oldPts.length - 1] + 0.01));
-    newPts.push(Math.max(vt.duration, newPts[newPts.length - 1] + 0.01));
     const f = makeWarp(oldPts, newPts);
     const { intercomLines, ...rest } = s;
     return {

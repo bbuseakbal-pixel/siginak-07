@@ -544,7 +544,7 @@ export const RAW_SCENES: Scene[] = [
     onScreenText: [{ text: "433.92 MHz", atSecond: 2, style: "label" }],
     audioFile: vo("S14_tarik_signal"),
     sfx: [sfx("radio_static.wav", 0, 0.3, true), sfx("beep_short.wav", 10.2), sfx("beep_short.wav", 10.8), sfx("beep_short.wav", 11.4)],
-    music: null,
+    music: MUSIC.pulse,
   },
 
   // ▌CAM-04 HAKAN
@@ -1104,7 +1104,7 @@ export const RAW_SCENES: Scene[] = [
     onScreenText: [{ text: "B2 YATAKHANE — DOLULUK SENSÖRÜ: 0/47", atSecond: 5, style: "critical" }],
     audioFile: vo("S33_radio_scream"),
     sfx: [sfx("radio_static.wav", 0, 0.4, true), sfx("bed_spring_creak.wav", 9, 0.5)],
-    music: null,
+    music: MUSIC.drone,
     directorNote: "Kamera sinyali kesik; dev telsiz dalga formu. Fener yansımasında toz kaplı boş ranzalar.",
   },
   {
@@ -1139,7 +1139,7 @@ export const RAW_SCENES: Scene[] = [
     ],
     audioFile: vo("S34_camb2_reveal"),
     sfx: [sfx("glitch_hard.wav", 0), sfx("thermal_sweep_slow.wav", 0.5), sfx("sub_hit.wav", 19.5, 1)],
-    music: null,
+    music: MUSIC.drone,
     directorNote: "47 siluet soldan sağa tek tek belirir (≈ 4–19 sn), hepsi asansör kapısına dönük, ortamla aynı soğuk renkte. Kalp atışı YOK.",
   },
   {
@@ -1164,7 +1164,7 @@ export const RAW_SCENES: Scene[] = [
     ],
     audioFile: vo("S35_177days"),
     sfx: [sfx("radio_off_click.wav", 0.5), sfx("elevator_motor.wav", 3.5, 0.7), sfx("elevator_ding.wav", 6.5)],
-    music: null,
+    music: MUSIC.drone,
     directorNote: "Telsiz dalgası düz çizgiye iner. Tüm LED'ler aynı anda kırmızı.",
   },
   {
@@ -1190,7 +1190,7 @@ export const RAW_SCENES: Scene[] = [
     ],
     audioFile: vo("S36_endcard"),
     sfx: [sfx("crt_off.wav", 0), sfx("elevator_ding.wav", 6, 0.25)],
-    music: null,
+    music: MUSIC.drone,
   },
 ];
 

@@ -45,3 +45,21 @@ Kompozisyonlar: `Siginak07` (ana video), `Sahne` (Studio'da sceneId seçerek tek
   `public/audio/vo/<SAHNE_ID>.mp3` üretir ve gerçek sürelere göre `src/data/voTimingData.ts`'i yazar.
 - `src/data/voTiming.ts` bu süreleri sahnelere uygular: replikler kayda göre kayar, gerekirse sahne uzar,
   sfx / ekran yazıları / ipucu belirişleri aynı oranda kaydırılır. Senaryodaki planlanan zamanlar `RAW_SCENES`'te kalır.
+
+## Efekt ve müzikler (sentez)
+
+`public/audio/sfx/*.wav` (efektler) ve `public/audio/music/*.mp3` (60 sn döngülü 4 müzik)
+`scripts/synth-audio.py` ile bilgisayarda sıfırdan üretilir (telifsiz; numpy + ffmpeg gerekir):
+
+```bash
+npm run audio:synth                         # hepsini yeniden üret
+python3 scripts/synth-audio.py boom_deep    # yalnızca belirli dosyalar
+```
+
+Bunlar yer tutucudur: aynı adla gerçek bir kayıt koyarsanız (ör. `public/audio/sfx/boom_deep.wav`)
+video onu kullanır. Müzik, replik sırasında otomatik olarak kısılır (`src/components/MusicBed.tsx`, `DUCK`).
+
+### Sahne süreleri
+`npm run vo:build` sahne sürelerini seslendirmeye göre yeniden hesaplar: replikler arası sessizlik
+en fazla 2 sn (`MAX_GAP`), sahne son replikten ~1,6 sn sonra biter. Animasyonu sabit saniyelere bağlı
+sahnelerin alt sınırları `scripts/build-vo.ts` içindeki `MIN_VISUAL` tablosundadır.

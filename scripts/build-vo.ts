@@ -17,7 +17,37 @@ mkdirSync(TMP, { recursive: true });
 mkdirSync(OUT, { recursive: true });
 
 const GAP = 0.35; // ardışık replikler arası en az boşluk (sn)
-const TAIL = 1.2; // son replikten sonra sahnenin sürmesi gereken en az süre
+const MAX_GAP = 2.0; // replikler arası en fazla sessizlik (sabit animasyonlu sahneler hariç)
+const MAX_FIRST = 2.0; // ilk replik en geç bu saniyede başlar (sabit animasyonlu sahneler hariç)
+const POST_VO = 1.6; // son replikten sonra sahnenin sürdüğü süre (nefes payı)
+const POST_CUE = 1.8; // son efekt / ekran yazısı / ipucundan sonra kalan süre
+// Animasyonu sahne düzeninde sabit saniyelere bağlı olan sahneler: bundan kısa olamaz.
+const MIN_VISUAL: Record<string, number> = {
+  S04_bunker: 21,
+  S22_decision: 12,
+  S24_wrong_selin: 22,
+  S25_wrong_tarik: 26,
+  S26_wrong_hakan: 17,
+  S30_day2_zeynep: 16,
+  S32_day3_b2: 19,
+  S34_camb2_reveal: 21,
+  S35_177days: 10,
+};
+// Bitiş kartı gibi süresi sabit kalması gereken sahneler.
+const KEEP_RAW = new Set(["S36_endcard"]);
+
+// Sahnedeki zamanlı olayların (replikler hariç) saniyeleri.
+const cueTimes = (v: unknown, out: number[] = []): number[] => {
+  if (Array.isArray(v)) v.forEach((x) => cueTimes(x, out));
+  else if (v && typeof v === "object")
+    for (const [k, x] of Object.entries(v)) {
+      if (k === "intercomLines") continue;
+      if (k === "atSecond" && typeof x === "number") out.push(x);
+      else if (k === "revealAt" && x && typeof x === "object") out.push(...Object.values(x as Record<string, number>));
+      else cueTimes(x, out);
+    }
+  return out;
+};
 const OVERLAP_SCENES = new Set(["S21_pressure"]); // adayların üst üste bağırdığı sahne
 const RADIO_SCENES = new Set(["S32_day3_b2", "S33_radio_scream"]);
 
@@ -87,15 +117,25 @@ for (const s of RAW_SCENES) {
   // Başlangıçlar: planlanan saniyeden önce değil, önceki replik bitmeden değil.
   const starts: number[] = [];
   s.intercomLines.forEach((l, i) => {
-    if (i === 0) return starts.push(l.atSecond);
+    const free = !(s.id in MIN_VISUAL); // sahne düzeni sabit saniyelere bağlı değil → boşluk sıkıştırılabilir
+    if (i === 0) return starts.push(free ? Math.min(l.atSecond, MAX_FIRST) : l.atSecond);
     const prevEnd = Math.max(...starts.map((st, k) => st + durs[k]));
     const overlap = OVERLAP_SCENES.has(s.id) && l.speaker !== "ANLATICI" && l.speaker !== "SİSTEM";
-    starts.push(r2(Math.max(l.atSecond, overlap ? starts[i - 1] + Math.min(0.9, durs[i - 1] * 0.6) : prevEnd + GAP)));
+    const earliest = overlap ? starts[i - 1] + Math.min(0.9, durs[i - 1] * 0.6) : prevEnd + GAP;
+    // Planlanan saniye, önceki replikle aradaki boşluk korunarak (en fazla MAX_GAP) sıkıştırılır.
+    const planned = free ? Math.min(l.atSecond + (starts[i - 1] - s.intercomLines[i - 1].atSecond), Math.max(earliest, prevEnd + MAX_GAP)) : l.atSecond;
+    starts.push(r2(Math.max(planned, earliest)));
   });
   const lastEnd = Math.max(...starts.map((st, i) => st + durs[i]));
-  const sceneDur = Math.max(s.durationInSeconds, Math.ceil((lastEnd + TAIL) * 2) / 2);
+  // Sahne süresi: konuşma bittikten kısa süre sonra biter; son replikten sonraki olaylar
+  // (voTiming.ts'teki gibi) son replikle aynı miktarda kaydırılır ve onlara da yer bırakılır.
+  const n = s.intercomLines.length;
+  const shift = starts[n - 1] - s.intercomLines[n - 1].atSecond;
+  const lastCue = Math.max(0, ...cueTimes(s).filter((t) => t > s.intercomLines[n - 1].atSecond).map((t) => t + shift));
+  const want = Math.max(lastEnd + POST_VO, lastCue > 0 ? lastCue + POST_CUE : 0, MIN_VISUAL[s.id] ?? 0);
+  const sceneDur = KEEP_RAW.has(s.id) ? Math.max(s.durationInSeconds, Math.ceil((lastEnd + POST_VO) * 2) / 2) : Math.ceil(want * 2) / 2;
   timing[s.id] = { duration: sceneDur, starts, durs };
-  if (sceneDur > s.durationInSeconds) report.push(`${s.id}: ${s.durationInSeconds} → ${sceneDur} sn`);
+  if (sceneDur !== s.durationInSeconds) report.push(`${s.id}: ${s.durationInSeconds} → ${sceneDur} sn`);
 
   // Sahne dosyası
   const inputs = files.flatMap((f) => ["-i", f]);
@@ -109,5 +149,5 @@ writeFileSync(
   "src/data/voTimingData.ts",
   `// OTOMATİK ÜRETİLİR — scripts/build-vo.ts. Elle düzenleme.\nexport const VO_TIMING: Record<string, { duration: number; starts: number[]; durs: number[] }> = ${JSON.stringify(timing, null, 2)};\n`,
 );
-console.log(`\nUzayan sahneler:\n${report.join("\n") || "(yok)"}`);
+console.log(`\nSüresi değişen sahneler:\n${report.join("\n") || "(yok)"}`);
 if (missing) console.log(`\n${missing} eksik replik — o sahneler atlandı.`);
