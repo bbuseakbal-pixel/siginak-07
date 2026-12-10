@@ -11,6 +11,15 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
       10.61
     ]
   },
+  "S02_status": {
+    "duration": 16.5,
+    "starts": [
+      0.5
+    ],
+    "durs": [
+      14.76
+    ]
+  },
   "S03_premise": {
     "duration": 15,
     "starts": [
@@ -31,6 +40,15 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     "durs": [
       13.85,
       3.83
+    ]
+  },
+  "S05_rules": {
+    "duration": 12,
+    "starts": [
+      0.5
+    ],
+    "durs": [
+      10.08
     ]
   },
   "S06_selin_intro": {
@@ -55,6 +73,15 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
       1.75,
       18.44,
       1.67
+    ]
+  },
+  "S08_selin_file": {
+    "duration": 18,
+    "starts": [
+      0.5
+    ],
+    "durs": [
+      11.65
     ]
   },
   "S09_murat_intro": {
@@ -180,6 +207,15 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
       3.96
     ]
   },
+  "S20_zeynep_behavior": {
+    "duration": 18,
+    "starts": [
+      0.5
+    ],
+    "durs": [
+      9.63
+    ]
+  },
   "S21_pressure": {
     "duration": 22,
     "starts": [
@@ -208,6 +244,15 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
       3.55
     ]
   },
+  "S23_wrong_intro": {
+    "duration": 8,
+    "starts": [
+      0.5
+    ],
+    "durs": [
+      4.17
+    ]
+  },
   "S24_wrong_selin": {
     "duration": 30,
     "starts": [
@@ -228,6 +273,24 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
     "durs": [
       18.52,
       2.13
+    ]
+  },
+  "S26_wrong_hakan": {
+    "duration": 28,
+    "starts": [
+      0.5
+    ],
+    "durs": [
+      19.15
+    ]
+  },
+  "S27_correct_reveal": {
+    "duration": 26,
+    "starts": [
+      0.5
+    ],
+    "durs": [
+      18.75
     ]
   },
   "S28_seal": {
@@ -263,6 +326,15 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
       12.67
     ]
   },
+  "S31_false_calm": {
+    "duration": 10,
+    "starts": [
+      0.5
+    ],
+    "durs": [
+      6.53
+    ]
+  },
   "S32_day3_b2": {
     "duration": 18,
     "starts": [
@@ -296,6 +368,15 @@ export const VO_TIMING: Record<string, { duration: number; starts: number[]; dur
       2.62,
       12.51,
       2.19
+    ]
+  },
+  "S35_177days": {
+    "duration": 14,
+    "starts": [
+      0.5
+    ],
+    "durs": [
+      9.32
     ]
   },
   "S36_endcard": {
