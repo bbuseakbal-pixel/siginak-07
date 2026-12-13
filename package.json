@@ -13,6 +13,7 @@
     "validate": "tsx scripts/validate-scenes.ts",
     "audio:list": "tsx scripts/list-audio.ts",
     "kapak": "remotion still Kapak youtube/kapak_a.png --props={\\\"variant\\\":\\\"a\\\"} && remotion still Kapak youtube/kapak_b.png --frame=1320 --props={\\\"variant\\\":\\\"b\\\"}",
+    "shorts": "remotion render Fragman out/Fragman_Shorts.mp4 --codec=h264 --crf=20 --audio-bitrate=256k",
     "audio:synth": "python3 scripts/synth-audio.py && npm run audio:manifest",
     "vo:sheet": "tsx scripts/vo-sheet.ts",
     "vo:build": "tsx scripts/build-vo.ts && npm run audio:manifest",

@@ -6,6 +6,7 @@ import { SceneDebugView } from "./compositions/SceneDebugView";
 import { Siginak07 } from "./compositions/Siginak07";
 import { SingleScene, singleSceneSchema } from "./compositions/SingleScene";
 import { Kapak, kapakSchema } from "./compositions/Kapak";
+import { Fragman, FRAGMAN_DURATION, FRAGMAN_FPS } from "./compositions/Fragman";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -27,6 +28,8 @@ export const RemotionRoot: React.FC = () => (
     />
     {/* YouTube kapak görseli: npm run kapak */}
     <Composition id="Kapak" component={Kapak} schema={kapakSchema} defaultProps={{ variant: "a" as const }} fps={FPS} width={1280} height={720} durationInFrames={1400} />
+    {/* YouTube Shorts fragmanı (dikey): npm run shorts */}
+    <Composition id="Fragman" component={Fragman} durationInFrames={FRAGMAN_DURATION} fps={FRAGMAN_FPS} width={1080} height={1920} />
     {/* Veri kontrol görünümü */}
     <Composition id="SceneDebug" component={SceneDebugView} durationInFrames={TOTAL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
   </>
