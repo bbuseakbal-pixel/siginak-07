@@ -175,8 +175,8 @@ const CandidateShot: React.FC<(typeof CANDS)[number] & { thermalAt: number }> = 
   const th = t >= thermalAt;
   const res = renderPhotoContent({ camera: cam, mode: th ? "thermal" : "nightVision", sceneId: scene, t: 4 + t, frame: f })!;
   // Dikey kadraj: görüntü alanı (FRAME_TOP..+FRAME_H) yüksekliğe göre ölçeklenir, kişi ortalanır.
-  const FRAME_TOP = 190;
-  const FRAME_H = 1210;
+  const FRAME_TOP = 150;
+  const FRAME_H = 1560;
   const k = FRAME_H / VB_H;
   const stageW = 1500;
   const left = W / 2 - ((focus - VB_W / 2) * k + stageW / 2);
@@ -185,6 +185,10 @@ const CandidateShot: React.FC<(typeof CANDS)[number] & { thermalAt: number }> = 
   const ring = interpolate(t, [thermalAt + 0.1, thermalAt + 0.45], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      {/* Arka plan: aynı görüntünün bulanık, büyütülmüş kopyası → ekranın tamamı dolu */}
+      <AbsoluteFill style={{ filter: "blur(28px) brightness(0.45)", transform: "scale(1.15)" }}>
+        <PhotoPlate spec={res.plate} width={W} height={H} />
+      </AbsoluteFill>
       <div style={{ position: "absolute", left: 0, top: FRAME_TOP, width: W, height: FRAME_H, overflow: "hidden", borderTop: `3px solid ${th ? C.amber : C.green}`, borderBottom: `3px solid ${th ? C.amber : C.green}` }}>
         <div style={{ position: "absolute", left, top: 0, width: stageW, height: FRAME_H, transform: `scale(${zoom})`, transformOrigin: `${W / 2 - left}px 40%` }}>
           <PhotoStage spec={res.plate} width={stageW} height={FRAME_H}>
@@ -204,7 +208,7 @@ const CandidateShot: React.FC<(typeof CANDS)[number] & { thermalAt: number }> = 
       <div style={{ position: "absolute", left: 50, top: 215, fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 64, color: "#fff", ...stroke(6) }}>{name}</div>
       {th ? (
         <Sequence from={s(thermalAt)} layout="none">
-          <Big y={1110} size={96}>
+          <Big y={1180} size={96}>
             {clue}
           </Big>
         </Sequence>
@@ -226,11 +230,11 @@ const Grid: React.FC<{ thermal?: boolean; question?: boolean; countdown?: boolea
   };
   // 2 + 1 + 2 düzeni, ortadaki büyük
   const boxes = [
-    { x: 30, y: 230, w: 495, h: 360 },
-    { x: 555, y: 230, w: 495, h: 360 },
-    { x: 30, y: 615, w: 1020, h: 400 },
-    { x: 30, y: 1040, w: 495, h: 360 },
-    { x: 555, y: 1040, w: 495, h: 360 },
+    { x: 30, y: 200, w: 495, h: 430 },
+    { x: 555, y: 200, w: 495, h: 430 },
+    { x: 30, y: 655, w: 1020, h: 470 },
+    { x: 30, y: 1150, w: 495, h: 430 },
+    { x: 555, y: 1150, w: 495, h: 430 },
   ];
   const order = [0, 1, 2, 3, 4];
   const left = countdown ? Math.max(1, 5 - Math.floor(t * 1.25)) : null;
@@ -252,13 +256,13 @@ const Grid: React.FC<{ thermal?: boolean; question?: boolean; countdown?: boolea
       {question ? (
         <>
           <AbsoluteFill style={{ background: "rgba(0,0,0,0.45)" }} />
-          <Big y={420} size={150}>
+          <Big y={440} size={150}>
             KİMİ
             <br />
             <span style={{ color: C.amber }}>SEÇERSİN?</span>
           </Big>
           {left ? (
-            <div style={{ position: "absolute", left: 0, right: 0, top: 790, textAlign: "center", fontFamily: FONT_MONO, fontWeight: 700, fontSize: 230, color: C.red, ...stroke(8) }}>{left}</div>
+            <div style={{ position: "absolute", left: 0, right: 0, top: 830, textAlign: "center", fontFamily: FONT_MONO, fontWeight: 700, fontSize: 230, color: C.red, ...stroke(8) }}>{left}</div>
           ) : null}
         </>
       ) : null}
@@ -449,15 +453,15 @@ export const Fragman: React.FC = () => {
 
       {/* Replikler (ana videodaki kayıtlardan) */}
       <Line at={0.25} file="a_bes_kisi" text="Dışarıda beş kişi var. İçeride sadece iki yer." dur={3.05} y={1420} />
-      <Line at={T.lie[0] + 0.15} file="b_yalan" text="Her biri sana yalan söyleyebilir." dur={1.75} y={1430} />
-      <Line at={T.lie[0] + 2.1} file="c_termal" text="Ama termal kamera yalan söylemez." dur={2.0} y={1430} />
+      <Line at={T.lie[0] + 0.15} file="b_yalan" text="Her biri sana yalan söyleyebilir." dur={1.75} y={1610} />
+      <Line at={T.lie[0] + 2.1} file="c_termal" text="Ama termal kamera yalan söylemez." dur={2.0} y={1610} />
       {shots.map((c) =>
         SHOUTS[c.cam] ? (
           <Line key={c.cam} at={c.from + 0.1} file={SHOUTS[c.cam][0]} text={SHOUTS[c.cam][1]} dur={SHOUTS[c.cam][2]} y={1430} vol={0.9} color={C.amber} />
         ) : null,
       )}
       <Line at={shots[3].from + 0.5} file="S16_2" text="[SİSTEM] Tanımlanamayan nesne. Yoğunluk: metal." dur={3.75} y={1430} color={C.cyan} />
-      <Line at={T.grid[0] + 0.3} file="e_hangisi" text="Hangisi yalan, hangisi gerçek?" dur={2.15} y={1430} />
+      <Line at={T.grid[0] + 0.3} file="e_hangisi" text="Hangisi yalan, hangisi gerçek?" dur={2.15} y={1610} />
       <Line at={T.b2[0] + 0.5} file="S34_1" text="[SİSTEM] CAM-B2. Sinyal geri geldi." dur={2.62} y={1430} color={C.cyan} />
       <Line at={T.b2[0] + 3.3} file="f_kirkyedi" text="Kırk yedi kişi nerede?! Söyle bana, kırk yedi kişi nerede?!" dur={3.66} y={1430} color={C.amber} />
       <Line at={T.lock[0] + 0.3} file="S36_2" text="Kapıyı sen kapattın. Şimdi soru şu: içeride kimi kilitledin?" dur={4.68} y={1430} />
